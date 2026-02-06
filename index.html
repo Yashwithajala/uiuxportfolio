@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YASHWITHA.VS | PIXEL_PORTFOLIO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Root & Reset --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        :root {
+            --pink: #ff4d94;
+            --blue: #00d4ff;
+            --pixel-border: 4px solid #fff;
+            --glass: rgba(0, 0, 0, 0.85);
+        }
+
+        body {
+            font-family: 'papyrus', sans-serif;
+            color: #E0E0E0;
+            background: #0a0a0a;
+            /* CRT Scanline Effect */
+            background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                              linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)),
+                              url('https://i.pinimg.com/736x/54/03/c4/5403c4268cfce404e6624fe12d8b3b59.jpg');
+            background-size: 100% 4px, 3px 100%, cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Pixel Cursor --- */
+        #cursorGlow {
+            width: 30px;
+            height: 30px;
+            background: #fff;
+            box-shadow: 0 0 15px var(--blue), 0 0 30px var(--pink);
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+
+        /* --- Floating Pixel Blobs --- */
+        .shape {
+            position: fixed;
+            z-index: 1;
+            opacity: 0.4;
+            pointer-events: none;
+            animation: float 12s infinite steps(8);
+        }
+        .jellyfish {
+            top: 15%; left: 5%; width: 120px; height: 120px;
+            background: var(--pink);
+            box-shadow: 15px 15px 0 rgba(255, 77, 148, 0.3);
+        }
+        .blob {
+            bottom: 10%; right: 10%; width: 80px; height: 80px;
+            background: var(--blue);
+            box-shadow: -15px -15px 0 rgba(0, 212, 255, 0.3);
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(40px, 40px); }
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px; margin: 0 auto; padding: 3rem 2rem;
+            position: relative; z-index: 100;
+        }
+        .logo { 
+            font-family: 'papyrus', sans-serif;
+             font-size: 0.8rem; 
+            border: var(--pixel-border); padding: 12px;
+            background: #000; text-decoration: none; color: #fff;
+        }
+        nav ul { display: flex; list-style: none; gap: 1.5rem; }
+        nav a { 
+            text-decoration: none; color: white; font-size: 0.7rem; 
+            padding: 5px; transition: 0.1s; 
+        }
+        nav a:hover, nav a.active { background: #fff; color: #000; }
+
+        /* --- Main Layout --- */
+        .page-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem 5rem;
+            min-height: 60vh;
+        }
+        .glass {
+            background: var(--glass);
+            border: var(--pixel-border);
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.8);
+            padding: 2.5rem;
+            animation: pixelFade 0.4s steps(4);
+        }
+        @keyframes pixelFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Projects Slider --- */
+        .slider-wrapper { display: flex; align-items: center; gap: 1rem; }
+        .slider-container { overflow: hidden; width: 100%; }
+        .slider { display: flex; transition: transform 0.4s steps(5); padding: 1rem 0; }
+        .project-card {
+            flex: 0 0 280px; margin-right: 1.5rem; padding: 10px;
+            background: #111; border: 2px solid #444; text-align: center;
+        }
+        .project-card img { 
+            width: 100%; height: 300px; object-fit: cover; 
+            image-rendering: pixelated; 
+        }
+        .project-card p { font-size: 0.6rem; margin-top: 10px; color: var(--blue); }
+        .slider-button {
+            background: white; border: 4px solid #000; padding: 15px;
+            font-family: 'papyrus', sans-serif; font-size: 10px;
+        }
+
+        /* --- Grid & Content --- */
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .box h2 { font-family: 'papyrus', sans-serif; font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--blue); }
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+        .skill-item { border: 2px dashed #555; padding: 10px; font-size: 0.7rem; }
+
+        /* --- Forms --- */
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        input, textarea {
+            background: #000; border: 2px solid #555; padding: 1rem;
+            color: #0f0; font-family: 'papyrus', sans-serif; width: 100%;
+        }
+        button[type="submit"] {
+            background: var(--pink); color: #fff; border: 4px solid #fff;
+            padding: 1rem; font-family: 'papyrus', sans-serif; font-size: 0.7rem;
+        }
+
+        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div id="cursorGlow"></div>
+    <div class="shape jellyfish"></div>
+    <div class="shape blob"></div>
+
+    <header>
+        <a href="#" class="logo" onclick="showPage('work')">YASHWITHA VIJAYASREE</a>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showPage('work')">[PROJECTS]</a></li>
+                <li><a href="#" onclick="showPage('about')">[STORY]</a></li>
+                <li><a href="#" onclick="showPage('skills')">[SKILLS]</a></li>
+                <li><a href="#" onclick="showPage('contact')">[HELLO]</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-container" id="content-area">
+        <section id="work" class="glass">
+            <h2 style="margin-bottom: 20px;">WORK_DONE</h2>
+            <div class="slider-wrapper">
+                <button onclick="moveSlider(-1)" class="slider-button"><</button>
+                <div class="slider-container">
+                    <div id="projectSlider" class="slider">
+                        <div class="project-card"><img src="https://i.pinimg.com/736x/1e/fe/30/1efe30a08f5c1254b01baf7b00520a92.jpg" alt="P1"><p>> BLINDING_LIGHTS</p></div>
+                        <div class="project-card"><img src="https://i.pinimg.com/736x/82/3f/e6/823fe67b183cf36737fb5b6dda155a92.jpg" alt="P2"><p>> VENOM.EXE</p></div>
+                        <div class="project-card"><img src="https://i.pinimg.com/736x/88/29/99/8829993ae7e505e2f73db8fe2a2f8374.jpg" alt="P3"><p>> GLASS_REF</p></div>
+                        <div class="project-card"><img src="https://i.pinimg.com/736x/3a/7c/ef/3a7cef43dd20df32c2fe90444a0b7a6d.jpg" alt="P4"><p>> BREAK_TIME</p></div>
+                    </div>
+                </div>
+                <button onclick="moveSlider(1)" class="slider-button">></button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 1. Cursor Follower
+        const glow = document.getElementById('cursorGlow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // 2. Slider Logic
+        let currentIndex = 0;
+        function moveSlider(direction) {
+            const slider = document.getElementById('projectSlider');
+            const cards = document.querySelectorAll('.project-card');
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = 0;
+            if (currentIndex > cards.length - 1) currentIndex = cards.length - 1;
+            const width = cards[0].offsetWidth + 24;
+            slider.style.transform = `translateX(${-currentIndex * width}px)`;
+        }
+
+        // 3. Page Swapping Logic
+        const contentArea = document.getElementById('content-area');
+        
+        // Save the original slider HTML to reuse it
+        const workHTML = contentArea.innerHTML;
+
+        const pages = {
+            work: workHTML,
+            about: `
+                <div class="main-grid">
+                    <section class="glass box">
+                        <h2>HISTORY.LOG</h2>
+                        <p>I AM A VISUAL ARCHITECT OPERATING IN THE INTERSECTION OF VIVID DREAMS AND PIXEL PRECISION.</p>
+                        <p style="margin-top:1.5rem;">BASED IN: SECTOR_7G<br>STATUS: CREATING_CHAOS</p>
+                    </section>
+                    <section class="glass box">
+                        <img src="https://via.placeholder.com/300x300/111/fff?text=BIO_IMAGE" style="width:100%; border:4px solid #fff; image-rendering:pixelated;">
+                    </section>
+                </div>`,
+            skills: `
+                <section class="glass box">
+                    <h2>CORE_MODULES</h2>
+                    <div class="skills-grid">
+                        <div class="skill-item">PHOTOGRAPHY</div>
+                        <div class="skill-item">VISUAL_DESIGN</div>
+                        <div class="skill-item">UI_UX_CORE</div>
+                        <div class="skill-item">MOTION_GRAPHICS</div>
+                        <div class="skill-item">HTML_CSS_JS</div>
+                    </div>
+                    <p style="margin-top:2rem; color:var(--pink);">[SYSTEM UPDATE IN PROGRESS...]</p>
+                </section>`,
+            contact: `
+                <section class="glass box" style="max-width:600px; margin:auto;">
+                    <h2>COMMS_LINK</h2>
+                    <form class="contact-form">
+                        <input type="text" placeholder="USER_ID">
+                        <input type="email" placeholder="EMAIL_ENCODING">
+                        <textarea rows="4" placeholder="DATA_STRING"></textarea>
+                        <button type="submit">TRANSMIT</button>
+                    </form>
+                </section>`
+        };
+
+        function showPage(page) {
+            contentArea.innerHTML = pages[page];
+            // Update active link style
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
